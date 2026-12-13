@@ -173,8 +173,8 @@ engTabs.forEach((tab) => {
 if (engTabs.length) renderLayer(0);
 
 /* 5. Calculator Logic + Smooth Number Animation */
-let currentObj = { type: 'apartment', rate: 1400, name: 'Квартира' };
-let displayedPrice = 105000;
+let currentObj = { type: 'apartment', rate: 980, name: 'Квартира' };
+let displayedPrice = 73500;
 let animFrame = null;
 
 const areaRange = document.getElementById('areaRange');
@@ -210,7 +210,7 @@ function calculate() {
   const area = Number(areaRange.value);
   areaVal.textContent = area;
 
-  const base = currentObj.type === 'shield' ? 12000 + area * 120 : area * currentObj.rate;
+  const base = currentObj.type === 'shield' ? 8400 + area * 84 : area * currentObj.rate;
   let extraCost = 0;
   let extraDays = 0;
   let extraKw = 0;
