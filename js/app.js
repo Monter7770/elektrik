@@ -185,6 +185,8 @@ const sumDaysEl = document.getElementById('sumDays');
 const sumPowerEl = document.getElementById('sumPower');
 const sumLinesEl = document.getElementById('sumLines');
 const selectedTypeLabel = document.getElementById('selectedTypeLabel');
+const sumWorksEl = document.getElementById('sumWorks');
+const sumMaterialsEl = document.getElementById('sumMaterials');
 
 function animatePrice(target) {
   if (!totalPriceEl) return;
@@ -202,6 +204,52 @@ function animatePrice(target) {
     if (progress < 1) animFrame = requestAnimationFrame(step);
   }
   animFrame = requestAnimationFrame(step);
+}
+
+// ── Материалы: ориентировочные розничные цены, ₽ ────────────────────────
+// Меняются в одном месте. Точные суммы фиксируются по факту закупки.
+const MATERIAL_PRICES = {
+  cable25: 95,      // ВВГнг-LS 3x2.5, ₽/м
+  cable15: 62,      // ВВГнг-LS 3x1.5, ₽/м
+  conduit: 22,      // гофра ПВХ 20 мм с зондом, ₽/м
+  backbox: 45,      // подрозетник, ₽/шт
+  breaker: 320,     // автомат 1P, ₽/шт
+  rcd: 2400,        // УЗО / дифавтомат, ₽/шт
+  panel: 3500,      // щит 24 модуля, ₽/шт
+  clip: 2.5,        // клипса, ₽/шт
+};
+
+function estimateMaterials(area, type, lines) {
+  if (type === 'shield') {
+    const breakers = Math.max(6, lines);
+    return {
+      items: [
+        ['автоматы', breakers, MATERIAL_PRICES.breaker],
+        ['УЗО', 2, MATERIAL_PRICES.rcd],
+        ['щит', 1, MATERIAL_PRICES.panel],
+      ],
+      total: breakers * MATERIAL_PRICES.breaker + 2 * MATERIAL_PRICES.rcd + MATERIAL_PRICES.panel,
+    };
+  }
+  const perM2 = type === 'house' ? 4.0 : type === 'commercial' ? 3.2 : 3.0;
+  const c25 = Math.round(area * perM2);
+  const c15 = Math.round(area * 1.6);
+  const conduit = Math.round((c25 + c15) * 0.55);
+  const backboxes = Math.round(lines * 1.2);
+  const breakers = lines;
+  const rcd = type === 'house' ? 3 : 2;
+  const clips = Math.round((c25 + c15) / 0.5);
+  const items = [
+    ['кабель 3x2.5', c25, MATERIAL_PRICES.cable25],
+    ['кабель 3x1.5', c15, MATERIAL_PRICES.cable15],
+    ['гофра', conduit, MATERIAL_PRICES.conduit],
+    ['подрозетники', backboxes, MATERIAL_PRICES.backbox],
+    ['автоматы', breakers, MATERIAL_PRICES.breaker],
+    ['УЗО', rcd, MATERIAL_PRICES.rcd],
+    ['щит', 1, MATERIAL_PRICES.panel],
+    ['клипсы', clips, MATERIAL_PRICES.clip],
+  ];
+  return { items, total: Math.round(items.reduce((s, [, q, p]) => s + q * p, 0)) };
 }
 
 function calculate() {
@@ -222,20 +270,25 @@ function calculate() {
     extraKw += Number(item.dataset.kw);
   });
 
-  const total = Math.round(base + extraCost);
+  const works = Math.round(base + extraCost);
   const baseDays = currentObj.type === 'shield' ? 1 : Math.max(2, Math.round(area / 22));
   const days = baseDays + extraDays;
   const power = (Math.max(7, area * 0.14) + extraKw).toFixed(1);
   const lines = Math.max(8, Math.round(area / 5.5) + activeBreakers.length * 2);
+
+  const mats = estimateMaterials(area, currentObj.type, lines);
+  const total = works + mats.total;
 
   animatePrice(total);
   sumTypeEl.textContent = `${currentObj.name}, ${area} м²`;
   sumDaysEl.textContent = `~${days} дн.`;
   sumPowerEl.textContent = `${power} кВт`;
   sumLinesEl.textContent = `${lines} линий`;
+  if (sumWorksEl) sumWorksEl.textContent = works.toLocaleString('ru-RU') + ' ₽';
+  if (sumMaterialsEl) sumMaterialsEl.textContent = mats.total.toLocaleString('ru-RU') + ' ₽';
   if (selectedTypeLabel) selectedTypeLabel.textContent = currentObj.name.toUpperCase();
 
-  return { total, area, days, power, lines };
+  return { total, works, materials: mats.total, area, days, power, lines };
 }
 
 document.querySelectorAll('.obj-btn').forEach((btn) => {
@@ -297,6 +350,7 @@ function openCalcModal() {
   const summary =
     `Объект: ${currentObj.name} (${res.area} м²)\n` +
     `Опции: ${opts}\n` +
+    `Работы: ${res.works.toLocaleString('ru-RU')} ₽ · материалы (ориентир): ${res.materials.toLocaleString('ru-RU')} ₽\n` +
     `Предварительно: ${res.total.toLocaleString('ru-RU')} ₽ | Срок: ~${res.days} дн. | ${res.power} кВт`;
   openModal('Точная смета по вашему расчету', summary);
 }
