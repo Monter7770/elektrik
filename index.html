@@ -9,6 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "ЭлектроПроект",
+    "telephone": "+7-995-699-24-02",
+    "areaServed": {"@type": "City", "name": "Кемерово"},
+    "priceRange": "от 1200 ₽/м²",
+    "description": "Электромонтаж, сборка электрощитов и проектирование ЭОМ в Кемерово"
+  }
+  </script>
 </head>
 <body>
 
@@ -31,7 +42,7 @@
     </nav>
 
     <div class="header-actions">
-      <a href="tel:+79000000000" class="phone-link">+7 (900) 000-00-00</a>
+      <a href="tel:+79000000000" class="phone-link">+7 (995) 699-24-02</a>
       <button class="btn btn-outline" onclick="openModal('Вызов инженера на замер')">Замер</button>
       <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
     </div>
@@ -420,7 +431,7 @@
         <div class="contact-list">
           <div class="contact-item">
             <span>Телефон:</span>
-            <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+            <a href="tel:+79000000000">+7 (995) 699-24-02</a>
           </div>
           <div class="contact-item">
             <span>Telegram:</span>
@@ -446,7 +457,7 @@
           </div>
           <div class="form-group">
             <label for="cPhone">Телефон</label>
-            <input type="tel" id="cPhone" class="form-control" placeholder="+7 (999) 123-45-67" required />
+            <input type="tel" id="cPhone" class="form-control" placeholder="+7 (995) 699-24-02" required />
           </div>
           <div class="form-group">
             <label for="cMsg">Задача / объект</label>
@@ -481,7 +492,7 @@
       </div>
       <div class="form-group">
         <label for="mPhone">Телефон</label>
-        <input type="tel" id="mPhone" class="form-control" placeholder="+7 (999) 123-45-67" required />
+        <input type="tel" id="mPhone" class="form-control" placeholder="+7 (995) 699-24-02" required />
       </div>
       <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить</button>
       <div class="form-status" id="modalStatus">✓ Заявка отправлена. Инженер свяжется с вами.</div>
