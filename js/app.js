@@ -1,4 +1,4 @@
-/* ЭлектроПроект — скрипт страницы.
+/* Вольт 42 — скрипт страницы.
    Собрано из частей 1-7: починены шаблонные строки (Telegram съел обратные
    кавычки), SVG обёрнуты в кавычки, склеен разорванный sumLinesEl. */
 
@@ -326,7 +326,7 @@ function tgTarget() {
 function buildLead(form, service) {
   const get = (id) => (document.getElementById(id) || {}).value || '';
   const parts = [
-    'Заявка с сайта ЭлектроПроект',
+    'Заявка с сайта Вольт 42',
     service ? 'Услуга: ' + service : '',
     get('cName') || get('mName') ? 'Имя: ' + (get('cName') || get('mName')) : '',
     get('cPhone') || get('mPhone') ? 'Телефон: ' + (get('cPhone') || get('mPhone')) : '',
