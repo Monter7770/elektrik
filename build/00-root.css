@@ -1,0 +1,24 @@
+/* Переменные темы: этого блока в присланном коде не было, без него стили пустые */
+:root {
+  --bg-main: #050912;
+  --bg-surface: rgba(10, 16, 30, 0.72);
+  --bg-surface-solid: #0a1020;
+
+  --text-primary: #eaf2ff;
+  --text-secondary: #8fa6c4;
+
+  --cyan: #00f0ff;
+  --cyan-glow: rgba(0, 240, 255, 0.35);
+  --amber: #ffb800;
+  --amber-glow: rgba(255, 184, 0, 0.4);
+  --green: #35ff9e;
+
+  --border-dim: rgba(0, 240, 255, 0.14);
+  --border-bright: rgba(0, 240, 255, 0.42);
+
+  --radius: 14px;
+
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Unbounded", "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

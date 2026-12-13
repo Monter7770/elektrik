@@ -1,0 +1,417 @@
+/* ЭлектроПроект — интерактив страницы
+   Бургер, модалка, калькулятор сметы, слои документации, анимированная схема. */
+
+(function () {
+  "use strict";
+
+  /* ---------- Утилиты ---------- */
+  const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ") + " ₽";
+
+  /* ---------- Бургер-меню ---------- */
+  const burger = document.getElementById("burgerBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (burger && mobileMenu) {
+    burger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => mobileMenu.classList.remove("open"))
+    );
+  }
+
+  /* ---------- Модальное окно ---------- */
+  const backdrop = document.getElementById("modalBackdrop");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSummary = document.getElementById("modalSummary");
+
+  window.openModal = function (title, summary) {
+    if (!backdrop) return;
+    modalTitle.textContent = title || "Заявка";
+    if (summary) {
+      modalSummary.textContent = summary;
+      modalSummary.classList.add("show");
+    } else {
+      modalSummary.textContent = "";
+      modalSummary.classList.remove("show");
+    }
+    backdrop.classList.add("open");
+  };
+
+  window.closeModal = function () {
+    if (backdrop) backdrop.classList.remove("open");
+  };
+
+  if (backdrop) {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) window.closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") window.closeModal();
+    });
+  }
+
+  /* ---------- Калькулятор ---------- */
+  const state = {
+    rate: 1400,
+    typeName: "Квартира",
+    area: 65,
+  };
+
+  const areaRange = document.getElementById("areaRange");
+  const areaVal = document.getElementById("areaVal");
+  const typeLabel = document.getElementById("selectedTypeLabel");
+  const totalPrice = document.getElementById("totalPrice");
+  const sumType = document.getElementById("sumType");
+  const sumDays = document.getElementById("sumDays");
+  const sumPower = document.getElementById("sumPower");
+  const sumLines = document.getElementById("sumLines");
+
+  function recalc() {
+    if (!totalPrice) return;
+
+    let extraCost = 0;
+    let extraDays = 0;
+    let extraKw = 0;
+
+    document.querySelectorAll(".breaker-item.on").forEach((el) => {
+      extraCost += Number(el.dataset.cost || 0);
+      extraDays += Number(el.dataset.days || 0);
+      extraKw += Number(el.dataset.kw || 0);
+    });
+
+    const base = state.rate * state.area;
+    const total = base + extraCost;
+    const power = +(state.area * 0.11 + extraKw).toFixed(1);
+    const days = Math.max(3, Math.ceil(state.area / 18)) + extraDays;
+    const lines = Math.max(6, Math.round(power / 1.5));
+
+    totalPrice.textContent = fmt(total);
+    sumType.textContent = state.typeName + ", " + state.area + " м²";
+    sumDays.textContent = "~" + days + " дней";
+    sumPower.textContent = power + " кВт";
+    sumLines.textContent = lines + " линий";
+  }
+
+  if (areaRange) {
+    areaRange.addEventListener("input", () => {
+      state.area = Number(areaRange.value);
+      if (areaVal) areaVal.textContent = String(state.area);
+      recalc();
+    });
+  }
+
+  document.querySelectorAll(".obj-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".obj-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.rate = Number(btn.dataset.rate || 1400);
+      state.typeName = btn.dataset.name || "Объект";
+      if (typeLabel) typeLabel.textContent = state.typeName.toUpperCase();
+      recalc();
+    });
+  });
+
+  document.querySelectorAll(".breaker-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      item.classList.toggle("on");
+      recalc();
+    });
+  });
+
+  window.selectAndScroll = function (type) {
+    const btn = document.querySelector('.obj-btn[data-type="' + type + '"]');
+    if (btn) btn.click();
+    const target = document.getElementById("calculator");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.openCalcModal = function () {
+    const summary = [
+      totalPrice ? "Смета: " + totalPrice.textContent : "",
+      sumType ? "Объект: " + sumType.textContent : "",
+      sumDays ? "Срок: " + sumDays.textContent : "",
+      sumPower ? "Мощность: " + sumPower.textContent : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    window.openModal("Точная смета по расчёту", summary);
+  };
+
+  recalc();
+
+  /* ---------- Слои документации ---------- */
+  const layers = [
+    {
+      file: "DOC_EOM_01_SINGLE_LINE.DWG",
+      title: "Однолинейная расчётная схема",
+      text: "Точный подбор номиналов автоматов, УЗО, дифавтоматов и сечения кабеля под каждую группу потребителей. Исключает перегрузки и ложные срабатывания.",
+      svg: svgSchema(),
+    },
+    {
+      file: "DOC_EOM_02_ROUTING.DWG",
+      title: "План кабельных трасс",
+      text: "Привязка трасс к стенам и потолку, высоты установки, обход несущих конструкций. Монтажник не импровизирует — он идёт по чертежу.",
+      svg: svgRouting(),
+    },
+    {
+      file: "DOC_EOM_03_LOADS.XLS",
+      title: "Балансировка фаз и нагрузок",
+      text: "Распределение групп по фазам, расчёт токов, выбор вводного автомата. Убирает перекос фаз и ложные отключения.",
+      svg: svgLoads(),
+    },
+    {
+      file: "DOC_EOM_04_AUTOMATION.PDF",
+      title: "Автоматика и сценарии",
+      text: "Схема подключения контроллеров, реле, датчиков протечки и света. Сценарии описаны так, чтобы их мог обслуживать другой мастер.",
+      svg: svgAutomation(),
+    },
+  ];
+
+  const stageEl = document.getElementById("blueprintStage");
+  const engFile = document.getElementById("engFile");
+  const engTitle = document.getElementById("engTitle");
+  const engText = document.getElementById("engText");
+
+  function renderLayer(i) {
+    const layer = layers[i];
+    if (!layer || !stageEl) return;
+    stageEl.innerHTML = layer.svg;
+    if (engFile) engFile.textContent = layer.file;
+    if (engTitle) engTitle.textContent = layer.title;
+    if (engText) engText.textContent = layer.text;
+  }
+
+  document.querySelectorAll(".eng-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".eng-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderLayer(Number(tab.dataset.layer || 0));
+    });
+  });
+
+  renderLayer(0);
+
+  /* ---------- Формы ---------- */
+  const contactForm = document.getElementById("contactForm");
+  const contactStatus = document.getElementById("contactStatus");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (contactStatus) contactStatus.classList.add("show");
+      contactForm.reset();
+    });
+  }
+
+  const modalForm = document.getElementById("modalForm");
+  const modalStatus = document.getElementById("modalStatus");
+  if (modalForm) {
+    modalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (modalStatus) modalStatus.classList.add("show");
+      setTimeout(() => {
+        window.closeModal();
+        modalForm.reset();
+      }, 1400);
+    });
+  }
+
+  /* ---------- Подсветка карточек под курсором ---------- */
+  document.querySelectorAll(".hud-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", e.clientX - r.left + "px");
+      card.style.setProperty("--mouse-y", e.clientY - r.top + "px");
+    });
+  });
+
+  /* ---------- Фоновая схема на canvas ---------- */
+  const canvas = document.getElementById("circuit-canvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let w = 0;
+    let h = 0;
+    let nodes = [];
+    let pulses = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNodes();
+    }
+
+    function buildNodes() {
+      nodes = [];
+      const step = 110;
+      for (let x = step / 2; x < w; x += step) {
+        for (let y = step / 2; y < h; y += step) {
+          if (Math.random() > 0.55) {
+            nodes.push({
+              x: x + (Math.random() - 0.5) * 30,
+              y: y + (Math.random() - 0.5) * 30,
+            });
+          }
+        }
+      }
+      pulses = [];
+      for (let i = 0; i < 14; i++) spawnPulse();
+    }
+
+    function spawnPulse() {
+      if (nodes.length < 2) return;
+      const from = Math.floor(Math.random() * nodes.length);
+      let to = Math.floor(Math.random() * nodes.length);
+      if (to === from) to = (to + 1) % nodes.length;
+      pulses.push({ from, to, t: 0, speed: 0.004 + Math.random() * 0.006 });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      // связи
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.12)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 150) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // узлы
+      for (const n of nodes) {
+        ctx.fillStyle = "rgba(0, 240, 255, 0.5)";
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // импульсы
+      for (const p of pulses) {
+        p.t += p.speed;
+        if (p.t >= 1) {
+          p.t = 0;
+          p.from = p.to;
+          p.to = Math.floor(Math.random() * nodes.length);
+        }
+        const a = nodes[p.from];
+        const b = nodes[p.to];
+        if (!a || !b) continue;
+        const x = a.x + (b.x - a.x) * p.t;
+        const y = a.y + (b.y - a.y) * p.t;
+        ctx.fillStyle = "rgba(255, 184, 0, 0.9)";
+        ctx.beginPath();
+        ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- SVG-схемы для слоёв ---------- */
+  function svgSchema() {
+    return `
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.9">
+        <rect x="30" y="20" width="120" height="40" rx="6"/>
+        <text x="90" y="45" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle" stroke="none">ВВОД 15 кВт</text>
+        <line class="flow-line" x1="150" y1="40" x2="230" y2="40"/>
+        <rect x="230" y="20" width="90" height="40" rx="6"/>
+        <text x="275" y="45" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle" stroke="none">ЩИТ</text>
+        <line class="flow-line" x1="320" y1="40" x2="390" y2="40"/>
+        <rect x="390" y="12" width="150" height="24" rx="4"/>
+        <text x="465" y="28" fill="#8fa6c4" font-family="monospace" font-size="11" text-anchor="middle" stroke="none">ГРУППА 1</text>
+        <rect x="390" y="48" width="150" height="24" rx="4"/>
+        <text x="465" y="64" fill="#8fa6c4" font-family="monospace" font-size="11" text-anchor="middle" stroke="none">ГРУППА 2</text>
+        <rect x="390" y="84" width="150" height="24" rx="4"/>
+        <text x="465" y="100" fill="#8fa6c4" font-family="monospace" font-size="11" text-anchor="middle" stroke="none">ГРУППА 3</text>
+        <line x1="275" y1="60" x2="275" y2="150"/>
+        <line x1="275" y1="150" x2="390" y2="150"/>
+        <rect x="390" y="138" width="150" height="24" rx="4"/>
+        <text x="465" y="154" fill="#8fa6c4" font-family="monospace" font-size="11" text-anchor="middle" stroke="none">ГРУППА 4</text>
+      </g>
+    </svg>`;
+  }
+
+  function svgRouting() {
+    let lines = "";
+    for (let i = 0; i < 6; i++) {
+      const y = 40 + i * 28;
+      lines += `<path class="flow-line" d="M40 ${y} H 560" stroke="#00f0ff" stroke-width="1.2" fill="none" opacity="0.7"/>`;
+    }
+    return `
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#00f0ff" stroke-width="2">
+        <rect x="30" y="20" width="540" height="180" rx="8" opacity="0.5"/>
+      </g>
+      ${lines}
+      <g fill="#ffb800">
+        <circle cx="120" cy="68" r="4"/>
+        <circle cx="300" cy="124" r="4"/>
+        <circle cx="470" cy="96" r="4"/>
+      </g>
+    </svg>`;
+  }
+
+  function svgLoads() {
+    return `
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#00f0ff" fill="none" stroke-width="1.5">
+        <line x1="80" y1="30" x2="80" y2="190"/>
+        <line x1="300" y1="30" x2="300" y2="190"/>
+        <line x1="520" y1="30" x2="520" y2="190"/>
+      </g>
+      <g fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">
+        <text x="80" y="22">L1</text>
+        <text x="300" y="22">L2</text>
+        <text x="520" y="22">L3</text>
+      </g>
+      <g stroke="#ffb800" stroke-width="2" fill="none">
+        <path d="M80 70 q30 -18 60 0"/>
+        <path d="M300 110 q30 -18 60 0"/>
+        <path d="M520 80 q30 -18 60 0"/>
+      </g>
+      <g fill="#8fa6c4" font-family="monospace" font-size="11">
+        <text x="150" y="70">4.2 кВт</text>
+        <text x="370" y="110">3.8 кВт</text>
+        <text x="440" y="80">3.5 кВт</text>
+      </g>
+    </svg>`;
+  }
+
+  function svgAutomation() {
+    return `
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#00f0ff" stroke-width="1.5">
+        <rect x="240" y="80" width="120" height="60" rx="8"/>
+        <text x="300" y="115" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle" stroke="none">КОНТРОЛЛЕР</text>
+        <line class="flow-line" x1="240" y1="110" x2="120" y2="110"/>
+        <line class="flow-line" x1="360" y1="110" x2="480" y2="110"/>
+        <line class="flow-line" x1="300" y1="80" x2="300" y2="30"/>
+        <line class="flow-line" x1="300" y1="140" x2="300" y2="190"/>
+      </g>
+      <g fill="#8fa6c4" font-family="monospace" font-size="11" text-anchor="middle">
+        <text x="120" y="100">ДАТЧИК</text>
+        <text x="120" y="130">ПРОТЕЧКИ</text>
+        <text x="480" y="100">РЕЛЕ</text>
+        <text x="480" y="130">СВЕТА</text>
+        <text x="300" y="24">СЦЕНАРИИ</text>
+        <text x="300" y="204">СМАРТФОН</text>
+      </g>
+    </svg>`;
+  }
+})();

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭлектроПроект — электромонтаж и проектирование в Кемерово</title>
+  <meta name="description" content="Электромонтаж квартир, домов и коммерческих объектов в Кемерово: проектирование ЭОМ, сборка щитов, умный дом. Смета после замера." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">⚡</span>
+      <span>
+        <span class="logo-text">ЭЛЕКТРОПРОЕКТ</span>
+        <span class="logo-sub">КЕМЕРОВО · ЭОМ</span>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#engineering">Проектирование</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#stages">Этапы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+79000000000" class="phone-link">+7 (900) 000-00-00</a>
+      <button class="btn btn-outline" onclick="openModal('Вызов инженера на замер')">Замер</button>
+      <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Услуги</a>
+  <a href="#engineering">Проектирование</a>
+  <a href="#calculator">Калькулятор</a>
+  <a href="#stages">Этапы</a>
+  <a href="#contacts">Контакты</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="circuit-canvas"></canvas>
+  <div class="container">
+    <div class="hero-content">
+      <div class="telemetry-bar">
+        <span class="pulse-dot"></span>
+        ПРИНИМАЕМ ЗАЯВКИ · КЕМЕРОВО И ОБЛАСТЬ
+      </div>
+
+      <h1>
+        Электрика, которая<br />
+        работает <span class="accent">без сюрпризов</span><br />
+        и <span class="accent-amber">без переделок</span>
+      </h1>
+
+      <p>
+        Проектируем и монтируем электроснабжение квартир, домов и коммерческих помещений.
+        Считаем нагрузки, собираем щиты, сдаём исполнительную документацию.
+      </p>
+
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="openModal('Вызов инженера на замер')">Вызвать инженера</button>
+        <a href="#calculator" class="btn btn-outline">Рассчитать стоимость</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="hud-card hud-corners metric-box">
+          <div class="metric-val">5 ЛЕТ</div>
+          <div class="metric-label">Официальная гарантия по договору</div>
+        </div>
+        <div class="hud-card hud-corners metric-box">
+          <div class="metric-val">100% ГОСТ</div>
+          <div class="metric-label">Кабель ВВГнг-LS, ПУЭ-7, тепловизор</div>
+        </div>
+        <div class="hud-card hud-corners metric-box">
+          <div class="metric-val">0 ₽</div>
+          <div class="metric-label">Выезд на объект и смета в Кемерово</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-tag">// 01 — услуги</span>
+    <h2 class="section-title">Что делаем</h2>
+    <p class="section-desc">Шесть направлений: от розетки в новостройке до проекта ЭОМ с исполнительной документацией.</p>
+
+    <div class="services-grid">
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-01</span>
+            <span class="service-price">от 1 400 ₽/м²</span>
+          </div>
+          <h3>Электрика в квартире</h3>
+          <p>Полная замена или монтаж с нуля в новостройке и вторичке по дизайн-проекту.</p>
+          <ul class="service-list">
+            <li>Штробление без пыли</li>
+            <li>Разводка по потолку или полу</li>
+            <li>Установка розеток и освещения</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('apartment')">Рассчитать</button>
+      </div>
+
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-02</span>
+            <span class="service-price">от 1 650 ₽/м²</span>
+          </div>
+          <h3>Загородный дом / Коттедж</h3>
+          <p>Ввод 15 кВт (3 фазы), контур заземления, молниезащита и уличное освещение.</p>
+          <ul class="service-list">
+            <li>Ввод СИП / подземная прокладка</li>
+            <li>Резервный ввод под генератор</li>
+            <li>Монтаж в дереве, газобетоне, кирпиче</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('house')">Рассчитать</button>
+      </div>
+
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-03</span>
+            <span class="service-price">от 1 200 ₽/м²</span>
+          </div>
+          <h3>Коммерция и офисы</h3>
+          <p>Электроснабжение магазинов, салонов, складов и производственных помещений.</p>
+          <ul class="service-list">
+            <li>Расчет нагрузок и балансировка фаз</li>
+            <li>Силовые линии и СКС</li>
+            <li>Исполнительная документация</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('commercial')">Рассчитать</button>
+      </div>
+
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-04</span>
+            <span class="service-price">от 12 000 ₽</span>
+          </div>
+          <h3>Сборка электрощитов</h3>
+          <p>Профессиональная сборка силовых и слаботочных щитов на базе ABB, Schneider, IEK.</p>
+          <ul class="service-list">
+            <li>Реле напряжения и УЗДП</li>
+            <li>Аккуратная раскладка и маркировка</li>
+            <li>Тестирование под нагрузкой</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('shield')">Рассчитать</button>
+      </div>
+
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-05</span>
+            <span class="service-price">от 250 ₽/м²</span>
+          </div>
+          <h3>Проектирование ЭОМ</h3>
+          <p>Полный пакет чертежей для согласования, закупки материалов и точного монтажа.</p>
+          <ul class="service-list">
+            <li>Однолинейная схема щита</li>
+            <li>Планы трасс и привязок</li>
+            <li>Кабельный журнал и спецификация</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('apartment')">Рассчитать</button>
+      </div>
+
+      <div class="hud-card hud-corners service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-code">MOD-06</span>
+            <span class="service-price">от 25 000 ₽</span>
+          </div>
+          <h3>Умный дом и автоматика</h3>
+          <p>Интеграция сценариев освещения, климата, защиты от протечек и удаленного контроля.</p>
+          <ul class="service-list">
+            <li>Проводная автоматика и контроллеры</li>
+            <li>Мастер-выключатель «Выключить всё»</li>
+            <li>Управление со смартфона</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectAndScroll('house')">Рассчитать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINEERING -->
+<section id="engineering">
+  <div class="container">
+    <span class="section-tag">// 02 — проектирование</span>
+    <h2 class="section-title">Инженерный центр</h2>
+    <p class="section-desc">Четыре слоя документации, которые получает заказчик до начала монтажа.</p>
+
+    <div class="eng-wrapper">
+      <div class="eng-tabs">
+        <button class="eng-tab active" data-layer="0">
+          <span class="eng-tab-num">LAYER 01 // SCHEMA</span>
+          <span class="eng-tab-title">Однолинейная схема щита</span>
+        </button>
+        <button class="eng-tab" data-layer="1">
+          <span class="eng-tab-num">LAYER 02 // ROUTING</span>
+          <span class="eng-tab-title">План кабельных трасс</span>
+        </button>
+        <button class="eng-tab" data-layer="2">
+          <span class="eng-tab-num">LAYER 03 // SPECS</span>
+          <span class="eng-tab-title">Балансировка фаз и нагрузок</span>
+        </button>
+        <button class="eng-tab" data-layer="3">
+          <span class="eng-tab-num">LAYER 04 // AUTOMATION</span>
+          <span class="eng-tab-title">Автоматика и сценарии</span>
+        </button>
+      </div>
+
+      <div class="hud-card hud-corners eng-viewport">
+        <div class="eng-header">
+          <span id="engFile">DOC_EOM_01_SINGLE_LINE.DWG</span>
+          <span>STATUS: VERIFIED • PUE-7</span>
+        </div>
+
+        <div class="blueprint-stage" id="blueprintStage"></div>
+
+        <div class="eng-info">
+          <h3 id="engTitle">Однолинейная расчётная схема</h3>
+          <p id="engText">
+            Точный подбор номиналов автоматов, УЗО, дифавтоматов и сечения кабеля под каждую группу
+            потребителей. Исключает перегрузки и ложные срабатывания.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="container">
+    <span class="section-tag">// 03 — калькулятор</span>
+    <h2 class="section-title">Соберите смету сами</h2>
+    <p class="section-desc">Выберите тип объекта, площадь и дополнительные модули — цифры пересчитаются сразу.</p>
+
+    <div class="calc-grid">
+      <div class="hud-card hud-corners calc-panel">
+        <div class="calc-block">
+          <div class="calc-label">
+            <span>01. Тип объекта</span>
+            <span id="selectedTypeLabel">КВАРТИРА</span>
+          </div>
+          <div class="object-types" id="objectTypes">
+            <button class="obj-btn active" data-type="apartment" data-rate="1400" data-name="Квартира">Квартира (от 1 400 ₽/м²)</button>
+            <button class="obj-btn" data-type="house" data-rate="1650" data-name="Коттедж / Дом">Коттедж / Дом (от 1 650 ₽/м²)</button>
+            <button class="obj-btn" data-type="commercial" data-rate="1200" data-name="Коммерция">Коммерция / Офис (от 1 200 ₽/м²)</button>
+            <button class="obj-btn" data-type="shield" data-rate="500" data-name="Щит / Частичный монтаж">Сборка щита / Частично</button>
+          </div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-label">
+            <span>02. Площадь объекта</span>
+            <span style="color: var(--amber); font-size: 1.05rem;"><strong id="areaVal">65</strong> м²</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="areaRange" min="15" max="350" step="5" value="65" />
+          </div>
+        </div>
+
+        <div class="calc-block" style="margin-bottom: 0;">
+          <div class="calc-label">
+            <span>03. Дополнительные модули</span>
+            <span>ON / OFF</span>
+          </div>
+          <div class="breakers-grid" id="breakersGrid">
+            <div class="breaker-item on" data-opt="shield" data-cost="14000" data-kw="0" data-days="1">
+              <div class="breaker-meta">
+                <strong>Сборка электрощита</strong>
+                <span>+14 000 ₽ • Реле + УЗО</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+
+            <div class="breaker-item" data-opt="project" data-cost="12000" data-kw="0" data-days="2">
+              <div class="breaker-meta">
+                <strong>Проект ЭОМ + Схемы</strong>
+                <span>+12 000 ₽ • Полный пакет</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+
+            <div class="breaker-item" data-opt="concrete" data-cost="18000" data-kw="0" data-days="2">
+              <div class="breaker-meta">
+                <strong>Штробление бетона</strong>
+                <span>+18 000 ₽ • Без пыли</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+
+            <div class="breaker-item" data-opt="smart" data-cost="28000" data-kw="2.5" data-days="2">
+              <div class="breaker-meta">
+                <strong>Умный дом / Сценарии</strong>
+                <span>+28 000 ₽ • Автоматика</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+
+            <div class="breaker-item" data-opt="ground" data-cost="11000" data-kw="0" data-days="1">
+              <div class="breaker-meta">
+                <strong>Контур заземления</strong>
+                <span>+11 000 ₽ • Замер R</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+
+            <div class="breaker-item" data-opt="warmfloor" data-cost="9500" data-kw="3.0" data-days="1">
+              <div class="breaker-meta">
+                <strong>Тёплые полы + термостаты</strong>
+                <span>+9 500 ₽ • До 3 зон</span>
+              </div>
+              <div class="switch-ui"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card hud-corners calc-summary">
+        <div class="summary-screen">
+          <div class="screen-label">ОРИЕНТИРОВОЧНАЯ СМЕТА РАБОТ</div>
+          <div class="total-price" id="totalPrice">105 000 ₽</div>
+
+          <div class="telemetry-rows">
+            <div class="t-row">
+              <span>ОБЪЕКТ:</span>
+              <span id="sumType">Квартира, 65 м²</span>
+            </div>
+            <div class="t-row">
+              <span>СРОК МОНТАЖА:</span>
+              <span id="sumDays">~5 дней</span>
+            </div>
+            <div class="t-row">
+              <span>РАСЧЕТНАЯ МОЩНОСТЬ:</span>
+              <span id="sumPower">11.5 кВт</span>
+            </div>
+            <div class="t-row">
+              <span>ГРУПП В ЩИТЕ:</span>
+              <span id="sumLines">14 линий</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="openCalcModal()">
+          Получить точную смету по расчету
+        </button>
+        <p class="calc-note">
+          Расчет носит предварительный характер. Точная стоимость фиксируется после замера.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section id="stages">
+  <div class="container">
+    <span class="section-tag">// 04 — этапы</span>
+    <h2 class="section-title">Как проходит работа</h2>
+    <p class="section-desc">Четыре шага от звонка до акта. Без «потом доделаем».</p>
+
+    <div class="stages-grid">
+      <div class="hud-card hud-corners stage-card">
+        <div class="stage-num">01</div>
+        <h3>Замер и ТЗ</h3>
+        <p>Выезжаем на объект, фиксируем точки, мощности бытовой техники и особенности стен.</p>
+      </div>
+      <div class="hud-card hud-corners stage-card">
+        <div class="stage-num">02</div>
+        <h3>Смета и схема</h3>
+        <p>Готовим прозрачную смету, подбираем автоматику и согласовываем дату выхода.</p>
+      </div>
+      <div class="hud-card hud-corners stage-card">
+        <div class="stage-num">03</div>
+        <h3>Чистый монтаж</h3>
+        <p>Выполняем разметку по лазеру, штробление с пылесосом, прокладку кабеля и сборку щита.</p>
+      </div>
+      <div class="hud-card hud-corners stage-card">
+        <div class="stage-num">04</div>
+        <h3>Тест и гарантия</h3>
+        <p>Проверяем все линии, УЗО и соединения, подписываем акт и передаем паспорт щита.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="container">
+    <span class="section-tag">// 05 — контакты</span>
+    <h2 class="section-title">Связаться</h2>
+    <p class="section-desc">Отвечаем в течение дня, на заявку — в течение 15 минут.</p>
+
+    <div class="contacts-grid">
+      <div class="hud-card hud-corners contact-box">
+        <h3>Прямые каналы связи</h3>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span>Телефон:</span>
+            <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+          </div>
+          <div class="contact-item">
+            <span>Telegram:</span>
+            <a href="https://t.me/" target="_blank" rel="noopener">@electroproekt_kmr</a>
+          </div>
+          <div class="contact-item">
+            <span>Город:</span>
+            <strong>г. Кемерово и область</strong>
+          </div>
+          <div class="contact-item">
+            <span>График:</span>
+            <strong>Пн–Вс, 08:00 – 21:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card hud-corners contact-box">
+        <h3>Быстрая заявка на расчет</h3>
+        <form id="contactForm" style="margin-top: 18px;">
+          <div class="form-group">
+            <label for="cName">Ваше имя</label>
+            <input type="text" id="cName" class="form-control" placeholder="Александр" required />
+          </div>
+          <div class="form-group">
+            <label for="cPhone">Телефон</label>
+            <input type="tel" id="cPhone" class="form-control" placeholder="+7 (999) 123-45-67" required />
+          </div>
+          <div class="form-group">
+            <label for="cMsg">Задача / объект</label>
+            <textarea id="cMsg" class="form-control" placeholder="Новостройка 60 м², нужна электрика под ключ и щит..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+          <div class="form-status" id="contactStatus">✓ Заявка принята! Инженер свяжется с вами в течение 15 минут.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    ЭлектроПроект · Кемерово · работы по ПУЭ-7 · гарантия 5 лет
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="hud-card hud-corners modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Заявка</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-summary" id="modalSummary"></div>
+    <form id="modalForm">
+      <div class="form-group">
+        <label for="mName">Имя</label>
+        <input type="text" id="mName" class="form-control" placeholder="Как к вам обращаться" required />
+      </div>
+      <div class="form-group">
+        <label for="mPhone">Телефон</label>
+        <input type="tel" id="mPhone" class="form-control" placeholder="+7 (999) 123-45-67" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить</button>
+      <div class="form-status" id="modalStatus">✓ Заявка отправлена. Инженер свяжется с вами.</div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
