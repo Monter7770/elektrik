@@ -314,10 +314,38 @@ if (modalBackdrop) {
   });
 }
 
+// ── заявки уходят в Telegram ─────────────────────────────────────────────
+// Логин владельца в Telegram (без @). Если пусто — используется ссылка по номеру.
+const TG_USER = '';
+const TG_PHONE = '+79956992402';
+
+function tgTarget() {
+  return TG_USER ? 'https://t.me/' + TG_USER : 'https://t.me/' + TG_PHONE;
+}
+
+function buildLead(form, service) {
+  const get = (id) => (document.getElementById(id) || {}).value || '';
+  const parts = [
+    'Заявка с сайта ЭлектроПроект',
+    service ? 'Услуга: ' + service : '',
+    get('cName') || get('mName') ? 'Имя: ' + (get('cName') || get('mName')) : '',
+    get('cPhone') || get('mPhone') ? 'Телефон: ' + (get('cPhone') || get('mPhone')) : '',
+    get('cMsg') ? 'Сообщение: ' + get('cMsg') : '',
+    'Страница: ' + location.href
+  ];
+  return parts.filter(Boolean).join('\n');
+}
+
+function sendToTelegram(text) {
+  const url = tgTarget() + '?text=' + encodeURIComponent(text);
+  window.open(url, '_blank', 'noopener');
+}
+
 const modalForm = document.getElementById('modalForm');
 if (modalForm) {
   modalForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    sendToTelegram(buildLead(modalForm, modalForm.dataset.service || ''));
     if (modalStatus) modalStatus.style.display = 'block';
     e.target.reset();
     setTimeout(closeModal, 2000);
@@ -328,6 +356,7 @@ const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    sendToTelegram(buildLead(contactForm, ''));
     const status = document.getElementById('contactStatus');
     if (status) status.style.display = 'block';
     e.target.reset();
