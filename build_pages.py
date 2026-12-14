@@ -258,7 +258,7 @@ def render_blog_index(arts):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Статьи об электрике — Вольт 42, Кемерово</title>
+<title>Статьи об электрике — Мегавольт 42, Кемерово</title>
 <meta name="description" content="Простые объяснения: как выбрать автомат, зачем нужно УЗО, сколько розеток на кухне.">
 <link rel="canonical" href="{BASE_URL}/blog/">
 <style>{CSS}</style>
