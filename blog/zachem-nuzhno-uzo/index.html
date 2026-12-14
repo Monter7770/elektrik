@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>УЗО и дифавтомат: зачем нужны и чем отличаются | Вольт 42</title>
+<meta name="description" content="Обычный автомат не спасёт от удара током: он срабатывает на перегрузку и короткое замыкание, но не замечает утечку через тело человека.">
+<link rel="canonical" href="https://monter7770.github.io/elektrik/blog/zachem-nuzhno-uzo/">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050912;--panel:#0b1528;--line:rgba(0,240,255,.18);--text:#e8f0fb;--muted:#8fa6c2;--cyan:#00f0ff;--amber:#ffb800;--green:#00ff9d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--cyan);text-decoration:none}
+.container{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:18px 0;position:sticky;top:0;background:rgba(5,9,18,.92);backdrop-filter:blur(8px);z-index:10}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;letter-spacing:.06em}
+.logo b{color:var(--cyan)}
+.logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;font-weight:600}
+.phone{font-weight:700;color:var(--text);white-space:nowrap}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.15;margin:38px 0 14px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:19px;max-width:760px;margin-bottom:26px}
+.card{background:linear-gradient(180deg,#0b1528,#070d18);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{font-size:22px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;color:var(--green);font-weight:700}
+ul{list-style:none}
+ul li{padding:7px 0 7px 26px;position:relative;color:#c9d6e6}
+ul li:before{content:"▸";position:absolute;left:4px;color:var(--cyan)}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;padding-left:44px;margin-bottom:14px}
+.steps li:before{content:counter(s,decimal-leading-zero);left:0;color:var(--amber);font-weight:700;font-size:14px;top:6px}
+details{border-bottom:1px solid rgba(255,255,255,.07);padding:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+details p{color:var(--muted);padding-top:8px}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+.btn{display:inline-block;background:linear-gradient(90deg,#00f0ff,#00ff9d);color:#04121a;font-weight:800;padding:14px 26px;border-radius:10px;border:none;cursor:pointer;font-size:16px}
+form{display:grid;gap:10px;max-width:420px}
+input{background:#0e1a2e;border:1px solid var(--line);border-radius:9px;padding:13px 14px;color:var(--text);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;color:#c9d6e6}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:14px}
+.crumb{color:var(--muted);font-size:14px;margin-top:18px}
+.crumb a{color:var(--muted)}
+
+.art h2{font-size:22px;margin:26px 0 10px}
+.art p{color:#c9d6e6;margin-bottom:12px}
+.art .card{margin:0 0 18px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Зачем нужно УЗО", "description": "Обычный автомат не спасёт от удара током: он срабатывает на перегрузку и короткое замыкание, но не замечает утечку через тело человека.", "author": {"@type": "Organization", "name": "Вольт 42"}, "publisher": {"@type": "Organization", "name": "Вольт 42"}, "mainEntityOfPage": "https://monter7770.github.io/elektrik/blog/zachem-nuzhno-uzo/"}</script>
+</head>
+<body>
+<header><div class="container hdr">
+  <a class="logo" href="../../"><span style="font-size:22px">⚡</span><span><b>ВОЛЬТ 42</b><small>ЭЛЕКТРОМОНТАЖ · КЕМЕРОВО</small></span></a>
+  <a class="phone" href="tel:+79956992402">+7 (995) 699-24-02</a>
+</div></header>
+<main class="container art">
+  <div class="crumb"><a href="../../">Главная</a> / <a href="../">Статьи</a> / Зачем нужно УЗО</div>
+  <h1>Зачем нужно УЗО</h1>
+  <p class="lead">Обычный автомат не спасёт от удара током: он срабатывает на перегрузку и короткое замыкание, но не замечает утечку через тело человека.</p>
+  <div class="card"><h2>Что делает УЗО</h2><p>Сравнивает ток, ушедший в фазу, и вернувшийся по нулю. Разница в 10–30 миллиампер означает утечку — УЗО отключает линию за доли секунды.</p></div><div class="card"><h2>УЗО или дифавтомат</h2><p>УЗО — только защита от утечки, ставится последовательно с автоматом. Дифавтомат — два в одном, занимает меньше места в щите, но дороже. В квартире обычно УЗО на группу мокрых зон и на ввод.</p></div><div class="card"><h2>Где обязательно</h2><p>Ванная, кухня, стиральная машина, тёплые полы, наружные розетки. Там, где вода рядом с электричеством.</p></div><div class="card"><h2>Почему выбивает УЗО</h2><p>Реальная утечка: старая изоляция, влага, неисправная техника. Или ложное срабатывание из-за накопленной суммы утечек на нескольких приборах. Ищется поочерёдным отключением линий.</p></div>
+  <div class="card"><h2>Коротко о главном</h2><details><summary>Можно ли поставить одно УЗО на всю квартиру?</summary><p>Можно, но тогда любая утечка обесточит всё. Лучше разделять: ввод и мокрые зоны отдельно.</p></details><details><summary>УЗО защищает от короткого замыкания?</summary><p>Нет, для этого нужен автомат. Поэтому их ставят парой или берут дифавтомат.</p></details></div>
+  <div class="card">
+    <h2>Нужен электрик?</h2>
+    <p>Работаем в Кемерово и области. Замер и смета — бесплатно.</p>
+    <p><a class="btn" href="tel:+79956992402">Позвонить +7 (995) 699-24-02</a></p>
+  </div>
+</main>
+<footer><div class="container">
+  Вольт 42 · Кемерово · работы по ПУЭ-7 · гарантия 5 лет<br>
+  <a href="../../">Главная</a> · <a href="../">Все статьи</a>
+</footer>
+</body>
+</html>
