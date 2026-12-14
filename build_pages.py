@@ -185,9 +185,96 @@ def render(page, all_pages, index):
 
 <footer><div class="container">
   {esc(CFG["brand"])} · {esc(CFG["city"])} · работы по ПУЭ-7 · гарантия 5 лет<br>
-  <a href="tel:{TG_PHONE}">{PHONE_DISP}</a>
+  <a href="../blog/">Полезные статьи</a> · <a href="tel:{TG_PHONE}">{PHONE_DISP}</a>
 </footer>
 <script>{JS}</script>
+</body>
+</html>
+"""
+
+
+
+ART_CSS = """
+.art h2{font-size:22px;margin:26px 0 10px}
+.art p{color:#c9d6e6;margin-bottom:12px}
+.art .card{margin:0 0 18px}
+"""
+
+def render_article(a):
+    ld = {"@context": "https://schema.org", "@type": "Article",
+          "headline": a["h1"], "description": a["lead"][:180],
+          "author": {"@type": "Organization", "name": CFG["brand"]},
+          "publisher": {"@type": "Organization", "name": CFG["brand"]},
+          "mainEntityOfPage": f'{BASE_URL}/blog/{a["slug"]}/'}
+    blocks = "".join(
+        f'<div class="card"><h2>{esc(h)}</h2><p>{esc(t)}</p></div>' for h, t in a["sections"])
+    faq_html = ""
+    if a.get("faq"):
+        faq_html = '<div class="card"><h2>Коротко о главном</h2>' + "".join(
+            f'<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>' for q, ans in a["faq"]) + "</div>"
+    return f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(a["title"])}</title>
+<meta name="description" content="{esc(a["lead"][:180])}">
+<link rel="canonical" href="{BASE_URL}/blog/{a["slug"]}/">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>{CSS}{ART_CSS}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header><div class="container hdr">
+  <a class="logo" href="../../"><span style="font-size:22px">⚡</span><span><b>{esc(CFG["brand"]).upper()}</b><small>ЭЛЕКТРОМОНТАЖ · {esc(CFG["city"]).upper()}</small></span></a>
+  <a class="phone" href="tel:{TG_PHONE}">{PHONE_DISP}</a>
+</div></header>
+<main class="container art">
+  <div class="crumb"><a href="../../">Главная</a> / <a href="../">Статьи</a> / {esc(a["h1"])}</div>
+  <h1>{esc(a["h1"])}</h1>
+  <p class="lead">{esc(a["lead"])}</p>
+  {blocks}
+  {faq_html}
+  <div class="card">
+    <h2>Нужен электрик?</h2>
+    <p>Работаем в {esc(CFG["city"])} и области. Замер и смета — бесплатно.</p>
+    <p><a class="btn" href="tel:{TG_PHONE}">Позвонить {PHONE_DISP}</a></p>
+  </div>
+</main>
+<footer><div class="container">
+  {esc(CFG["brand"])} · {esc(CFG["city"])} · работы по ПУЭ-7 · гарантия 5 лет<br>
+  <a href="../../">Главная</a> · <a href="../">Все статьи</a>
+</footer>
+</body>
+</html>
+"""
+
+def render_blog_index(arts):
+    items = "".join(
+        f'<div class="card"><h2><a href="{a["slug"]}/" style="color:#e8f0fb">{esc(a["h1"])}</a></h2>'
+        f'<p style="color:#8fa6c2">{esc(a["lead"])}</p></div>' for a in arts)
+    return f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Статьи об электрике — Вольт 42, Кемерово</title>
+<meta name="description" content="Простые объяснения: как выбрать автомат, зачем нужно УЗО, сколько розеток на кухне.">
+<link rel="canonical" href="{BASE_URL}/blog/">
+<style>{CSS}</style>
+</head>
+<body>
+<header><div class="container hdr">
+  <a class="logo" href="../"><span style="font-size:22px">⚡</span><span><b>{esc(CFG["brand"]).upper()}</b><small>ЭЛЕКТРОМОНТАЖ · {esc(CFG["city"]).upper()}</small></span></a>
+  <a class="phone" href="tel:{TG_PHONE}">{PHONE_DISP}</a>
+</div></header>
+<main class="container">
+  <div class="crumb"><a href="../">Главная</a> / Статьи</div>
+  <h1>Полезное об электрике</h1>
+  <p class="lead">Коротко и без воды: что выбрать, как не спалить проводку и почему выбивает автомат.</p>
+  {items}
+</main>
+<footer><div class="container">{esc(CFG["brand"])} · {esc(CFG["city"])} · <a href="../">Главная</a></footer>
 </body>
 </html>
 """
@@ -202,7 +289,18 @@ def main():
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
         print("собрана", p["slug"])
 
-    urls = [f"{BASE_URL}/"] + [f'{BASE_URL}/{p["slug"]}/' for p in pages]
+    arts = CFG.get("articles", [])
+    if arts:
+        bdir = os.path.join(HERE, "blog")
+        os.makedirs(bdir, exist_ok=True)
+        open(os.path.join(bdir, "index.html"), "w", encoding="utf-8").write(render_blog_index(arts))
+        for a in arts:
+            d = os.path.join(bdir, a["slug"])
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(render_article(a))
+            print("статья", a["slug"])
+
+    urls = [f"{BASE_URL}/"] + [f'{BASE_URL}/{p["slug"]}/' for p in pages] + [f"{BASE_URL}/blog/"] + [f'{BASE_URL}/blog/{a["slug"]}/' for a in arts]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
