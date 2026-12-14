@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://monter7770.github.io/elektrik/sitemap.xml
