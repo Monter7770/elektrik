@@ -13,7 +13,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "content", "pages.json"), encoding="utf-8"))
 
-BASE_URL = "https://monter7770.github.io/elektrik"   # поменять на https://volt42.ru после домена
+BASE_URL = "https://megavolt42.ru"   # поменять на https://volt42.ru после домена
 TG_PHONE = CFG["phone_link"]
 PHONE_DISP = CFG["phone_display"]
 
