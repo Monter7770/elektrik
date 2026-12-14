@@ -62,11 +62,11 @@ function sendLead(e){
   var f=e.target, name=f.name.value.trim(), phone=f.phone.value.trim();
   if(!name||phone.replace(/\\D/g,'').length<10){alert('Укажите имя и телефон');return;}
   var text='Заявка с сайта: '+document.title+'\\nИмя: '+name+'\\nТелефон: '+phone;
-  window.open('https://t.me/+%s?text='+encodeURIComponent(text),'_blank','noopener');
+  window.open('https://t.me/BuksBunny777?text='+encodeURIComponent(text),'_blank','noopener');
   f.reset();
   document.getElementById('ok').style.display='block';
 }
-""" % TG_PHONE[1:]
+"""
 
 
 def esc(s):

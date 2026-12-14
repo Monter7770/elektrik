@@ -319,7 +319,7 @@ if (modalBackdrop) {
 
 // ── заявки уходят в Telegram ─────────────────────────────────────────────
 // Логин владельца в Telegram (без @). Если пусто — используется ссылка по номеру.
-const TG_USER = '';
+const TG_USER = 'BuksBunny777';
 const TG_PHONE = '+79956992402';
 
 function tgTarget() {
