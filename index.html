@@ -54,7 +54,7 @@
 
     <div class="header-actions">
       <a href="tel:+79956992402" class="phone-link">+7 (995) 699-24-02</a>
-      <button class="btn btn-outline" onclick="openModal('Вызов инженера на замер')">Замер</button>
+      <button class="btn btn-outline" onclick="openModal('Замер и смета')">Замер</button>
       <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
     </div>
   </div>
@@ -90,7 +90,7 @@
       </p>
 
       <div class="hero-btns">
-        <button class="btn btn-primary" onclick="openModal('Вызов инженера на замер')">Вызвать инженера</button>
+        <button class="btn btn-primary" onclick="openModal('Замер и смета')">Вызвать мастера</button>
         <a href="#calculator" class="btn btn-outline">Рассчитать стоимость</a>
       </div>
 
@@ -108,6 +108,17 @@
           <div class="metric-label">Выезд на объект и смета в Кемерово</div>
         </div>
       </div>
+
+      <aside class="hero-aside hud-card hud-corners" aria-label="Мастер">
+        <div class="aside-tag">ЧАСТНЫЙ МАСТЕР</div>
+        <div class="aside-name">Антон</div>
+        <ul class="aside-list">
+          <li>Работаю <b>сам</b> — без диспетчеров и посредников</li>
+          <li>Приезжаю лично, считаю на месте</li>
+          <li>Смета до начала работ — цена не растёт</li>
+          <li>Гарантия 5 лет по договору</li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
@@ -229,7 +240,7 @@
 <section id="engineering">
   <div class="container">
     <span class="section-tag">// 02 — проектирование</span>
-    <h2 class="section-title">Инженерный центр</h2>
+    <h2 class="section-title">Проект и расчёт</h2>
     <p class="section-desc">Четыре слоя документации, которые получает заказчик до начала монтажа.</p>
 
     <div class="eng-wrapper">
@@ -476,7 +487,7 @@
             <textarea id="cMsg" class="form-control" placeholder="Новостройка 60 м², нужна электрика под ключ и щит..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
-          <div class="form-status" id="contactStatus">✓ Открыли Telegram — нажмите «Отправить», и заявка дойдёт до инженера.</div>
+          <div class="form-status" id="contactStatus">✓ Открыли Telegram — нажмите «Отправить», и заявка дойдёт до мастера.</div>
         </form>
       </div>
     </div>
@@ -530,7 +541,7 @@
         <input type="tel" id="mPhone" class="form-control" placeholder="+7 (995) 699-24-02" required />
       </div>
       <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить</button>
-      <div class="form-status" id="modalStatus">✓ Открыли Telegram — нажмите «Отправить», и заявка дойдёт до инженера.</div>
+      <div class="form-status" id="modalStatus">✓ Открыли Telegram — нажмите «Отправить», и заявка дойдёт до мастера.</div>
     </form>
   </div>
 </div>

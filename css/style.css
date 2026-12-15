@@ -989,3 +989,53 @@ footer {
   .hero-metrics { grid-template-columns: 1fr; }
   .services-grid, .stages-grid, .object-types, .breakers-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Блок «Частный мастер» в hero (десктоп) ── */
+.hero .container { position: relative; }
+.hero-aside {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  z-index: 2;
+  padding: 26px 24px;
+  display: none;
+}
+@media (min-width: 1240px) {
+  .hero-aside { display: block; }
+}
+.hero-aside .aside-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.hero-aside .aside-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+.hero-aside .aside-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.hero-aside .aside-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.hero-aside .aside-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+}
+.hero-aside .aside-list b { color: var(--text-primary); }
